@@ -1,6 +1,6 @@
 # OwnSoma Cloud Cell (us-7f3a9c) — Tinfoil Confidential Container Configuration
 # For updates: edit this file, commit, and run the Tinfoil Release workflow (e.g., v0.1.0).
-cvm-version: 0.15.9
+cvm-version: "0.15.9@sha256:fd61671855b4ef092e30ed08f80e6e9a6eb91cf9366f12613d58a5392290c164"
 cpus: 2
 memory: 8192
 
