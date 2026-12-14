@@ -29,7 +29,7 @@ containers:
 
   # OwnSoma Confidential Cloud Cell (private GHCR image pinned by immutable SHA-256 digest)
   - name: "ownsoma-cell"
-    image: "ghcr.io/tsella/ownsoma-cell:v0.1.20@sha256:99ca3525beb04476d751e5fdc3320dadbfef7e943137800a8653cd66678f1601"
+    image: "ghcr.io/tsella/ownsoma-cell:v0.1.21@sha256:65c7740282d3fafeef0f4b54f0797677130f9e43d5f160f811bee56907f421ab"
     networks:
       - "cell-net"
     persistent_volumes:
@@ -47,6 +47,7 @@ containers:
       - MAIN_AGENT_MODEL: "deepseek-v4-1-flash"
       - SOMA_VISION_FOOD_MODEL: "gemma4-31b"
       - SOMA_VISION_ESCALATION_MODEL: "kimi-k3-1-pro"
+      - SQLITE_TMPDIR: "/workspace"
     secrets:
       - TINFOIL_API_KEY
 
