@@ -29,7 +29,7 @@ containers:
 
   # OwnSoma Confidential Cloud Cell (private GHCR image pinned by immutable SHA-256 digest)
   - name: "ownsoma-cell"
-    image: "ghcr.io/tsella/ownsoma-cell:v0.1.21@sha256:65c7740282d3fafeef0f4b54f0797677130f9e43d5f160f811bee56907f421ab"
+    image: "ghcr.io/tsella/ownsoma-cell:v0.1.22@sha256:6e7ceb04f5f5fcfe73a6712e0ca3b9f9a52ee93c1ff75b9d35d7be2a299ae10d"
     networks:
       - "cell-net"
     persistent_volumes:
