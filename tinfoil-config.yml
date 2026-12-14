@@ -1,12 +1,19 @@
 # OwnSoma Cloud Cell (us-7f3a9c) — Tinfoil Confidential Container Configuration
-# For updates: edit this file, commit, and run the Tinfoil Release workflow (e.g., v0.1.4).
+# For updates: edit this file, commit, and run the Tinfoil Release workflow (e.g., v0.1.5).
 cvm-version: 0.14.19
 cpus: 2
 memory: 8192
 
+keyserver-url: "https://keys.ownsoma.com"
+
 networks:
   cell-net:
     egress: open
+
+volumes:
+  - name: "workspace"
+    owner: "65532:65532"
+    key-secret: "WORKSPACE_VOLUME_KEY"
 
 containers:
   # Local attested TLS proxy to Tinfoil Confidential GPU Inference (enclave-internal bridge :3301)
@@ -25,7 +32,7 @@ containers:
     image: "ghcr.io/tsella/ownsoma-cell:v0.1.20@sha256:99ca3525beb04476d751e5fdc3320dadbfef7e943137800a8653cd66678f1601"
     networks:
       - "cell-net"
-    volumes:
+    persistent_volumes:
       - "workspace:/workspace"
     tmpfs:
       /tmp: "rw,size=64m"
