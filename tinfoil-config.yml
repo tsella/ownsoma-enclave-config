@@ -1,16 +1,33 @@
-# Tinfoil Container Configuration
-# For updates: edit this file, commit, run the workflow (e.g., v0.0.2)
+# OwnSoma Cloud Cell (us-7f3a9c) — Tinfoil Confidential Container Configuration
+# For updates: edit this file, commit, and run the Tinfoil Release workflow (e.g., v0.1.0).
 cvm-version: 0.14.7
 cpus: 2
 memory: 8192
 
 containers:
-  - name: "hello-world"
-    image: "ghcr.io/tinfoilsh/tinfoil-containers-hello-world@sha256:c943b1cab16409e2e686ad71deab30364c27421852cdd6b3080df1c7a38331ed"
+  # Local attested TLS proxy to Tinfoil Confidential GPU Inference (loopback-only :3301)
+  - name: "tinfoil-proxy"
+    image: "ghcr.io/tinfoilsh/tinfoil-proxy:0.3.0@sha256:96b7cc39adf7f4723c95602493cf4bee0092849b3828bc1deb3dea6f5e9f6289"
+    command:
+      - "--bind"
+      - "127.0.0.1"
+
+  # OwnSoma Confidential Cloud Cell (private GHCR image pinned by immutable SHA-256 digest)
+  - name: "ownsoma-cell"
+    image: "ghcr.io/tsella/ownsoma-cell:v0.1.20@sha256:99ca3525beb04476d751e5fdc3320dadbfef7e943137800a8653cd66678f1601"
     env:
-      - MESSAGE: "Hello from Tinfoil"
+      - SOMA_CELL_ID: "us-7f3a9c"
+      - SOMA_BROKER_URLS: "https://ownsoma-auth.fly.dev:8443"
+      - SOMA_JWKS_URLS: "https://ownsoma-auth.fly.dev/.well-known/jwks.jwt"
+      - SOMA_JWKS_ROOT_PUBKEY: "eJ6q3QL-2a6S0LT_jcqy2XzecRnTPhkULebDL9qAiHE"
+      - SOMA_CELL_ISSUER: "https://auth.ownsoma.com"
+      - SOMA_MOCK_LLM: "false"
+      - SOMA_LLM_BASE_URL: "http://127.0.0.1:3301/v1"
+      - MAIN_AGENT_MODEL: "deepseek-v4-1-flash"
+      - SOMA_VISION_FOOD_MODEL: "gemma4-31b"
+      - SOMA_VISION_ESCALATION_MODEL: "kimi-k3-1-pro"
     secrets:
-      - GREETING_TOKEN
+      - TINFOIL_API_KEY
 
 shim:
   upstream-port: 8080
