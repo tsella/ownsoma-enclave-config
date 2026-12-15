@@ -1,5 +1,5 @@
 # OwnSoma Cloud Cell (us-7f3a9c) — Tinfoil Confidential Container Configuration
-# For updates: edit this file, commit, and run the Tinfoil Release workflow (e.g., v0.1.5).
+# For updates: edit this file, commit, and run the Tinfoil Release workflow (e.g., v0.1.8).
 cvm-version: 0.14.19
 cpus: 2
 memory: 8192
@@ -19,6 +19,7 @@ containers:
   # Local attested TLS proxy to Tinfoil Confidential GPU Inference (enclave-internal bridge :3301)
   - name: "tinfoil-proxy"
     image: "ghcr.io/tinfoilsh/tinfoil-proxy:0.3.0@sha256:96b7cc39adf7f4723c95602493cf4bee0092849b3828bc1deb3dea6f5e9f6289"
+    restart: "unless-stopped"
     networks:
       - "cell-net"
     command:
@@ -26,10 +27,17 @@ containers:
       - "0.0.0.0"
       - "--allowed-host"
       - "tinfoil-proxy"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3301/healthz"]
+      interval: "15s"
+      timeout: "5s"
+      retries: 3
+      start_period: "15s"
 
   # OwnSoma Confidential Cloud Cell (private GHCR image pinned by immutable SHA-256 digest)
   - name: "ownsoma-cell"
-    image: "ghcr.io/tsella/ownsoma-cell:v0.1.22@sha256:6e7ceb04f5f5fcfe73a6712e0ca3b9f9a52ee93c1ff75b9d35d7be2a299ae10d"
+    image: "ghcr.io/tsella/ownsoma-cell:v0.1.23@sha256:d526122fbd5b5396f326566d9be34d061226ec0bf13a6a01341cc519deb99500"
+    restart: "unless-stopped"
     networks:
       - "cell-net"
     persistent_volumes:
@@ -50,6 +58,12 @@ containers:
       - SQLITE_TMPDIR: "/workspace"
     secrets:
       - TINFOIL_API_KEY
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/soma-supervisor", "--healthcheck"]
+      interval: "15s"
+      timeout: "5s"
+      retries: 3
+      start_period: "30s"
 
 shim:
   upstream-container: "ownsoma-cell"
